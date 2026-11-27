@@ -1,116 +1,215 @@
-# PokéReact - Projeto Final
+# ⚪ PokéReact
+
+> Uma Pokédex web rápida e responsiva, feita com React, React Router e Tailwind CSS, com dados ao vivo da [PokeAPI](https://pokeapi.co/).
+
+### 🔗 **Acesse online: https://projeto-final-react-orcin.vercel.app**
+
+📦 Repositório: https://github.com/luizllllll/projeto-final-react
 
 **Autor:** Luiz Felipe
-**Disciplina:** Desenvolvimento de Interfaces Dinâmicas e Reativas
-**Entrega atual:** Entregável 7 - Entrega parcial do projeto final (Semana 14)
+**Disciplina:** Desenvolvimento de Interfaces Dinâmicas e Reativas - Projeto Final (Entregáveis 7 e 8)
 
-O PokéReact é uma **Pokédex web** feita com React + Vite + React Router + Tailwind CSS. Ela consome dados reais da **[PokeAPI](https://pokeapi.co/)**: dá para navegar pela lista de Pokémon, buscar pelo nome ou número, ver os detalhes de cada um e alternar entre tema claro e escuro. Tudo funciona como SPA, sem recarregar a página.
+---
 
-## Como rodar
+## 📸 Prints de tela
+
+### Desktop
+
+| Home | Pokédex |
+|---|---|
+| ![Página inicial do PokéReact no desktop](docs/prints/desktop-home.png) | ![Lista da Pokédex no desktop](docs/prints/desktop-pokedex.png) |
+
+| Detalhes | Tema escuro |
+|---|---|
+| ![Detalhes do Pikachu no desktop](docs/prints/desktop-detalhes.png) | ![Detalhes do Charizard no tema escuro](docs/prints/desktop-tema-escuro.png) |
+
+### Mobile
+
+![Home, Pokédex e Detalhes em tela de celular](docs/prints/mobile.png)
+
+---
+
+## 📖 Sobre o projeto
+
+O **PokéReact** é uma Pokédex que roda no navegador como **SPA (Single Page Application)**: a troca de páginas é instantânea e o navegador não recarrega. Os dados de mais de mil Pokémon vêm em tempo real da PokeAPI.
+
+O projeto fecha a disciplina e junta tudo o que foi estudado: componentização, Tailwind, estado, efeitos, lifting state up, rotas, consumo de API, Context API e deploy. Ele também encerra a sequência das atividades da disciplina, todas com o tema Pokémon ([veja abaixo](#-trilha-da-disciplina)).
+
+## ✨ Funcionalidades
+
+- 🏠 **Home** com o "Pokémon do dia", carregado da API
+- 📚 **Pokédex paginada** (24 por página, com a página na URL: `/pokedex?pagina=2`)
+- 🔎 **Busca** por nome ou número
+- 📊 **Página de detalhes** com imagem oficial, tipos coloridos, altura, peso e barras de status, além de botões para o Pokémon anterior e o próximo
+- ❤️ **Favoritos**: salve seus Pokémon preferidos. A lista fica guardada no navegador (`localStorage`)
+- 🌙 **Tema claro/escuro**: a escolha também fica salva. Na primeira visita, o app segue o tema do sistema
+- ⏳ **Estados de carregamento, erro e "não encontrado"** em todas as chamadas à API
+- 📱 **Layout responsivo**: no celular, o menu vira um botão ☰
+- 🧭 **Página 404** para endereços inexistentes
+
+## 🧰 Tecnologias utilizadas
+
+| Tecnologia | Para quê |
+|---|---|
+| [React 19](https://react.dev/) | Interface em componentes |
+| [Vite](https://vite.dev/) | Ambiente de desenvolvimento e build |
+| [React Router](https://reactrouter.com/) | Rotas da SPA (`BrowserRouter`, `Routes`, `NavLink`, `Outlet`, `useParams`) |
+| [Tailwind CSS](https://tailwindcss.com/) | Estilização, responsividade e tema escuro (`darkMode: 'class'`) |
+| Context API | Estado global do tema e dos favoritos |
+| [PokeAPI](https://pokeapi.co/) | API pública com os dados dos Pokémon |
+| [clsx](https://github.com/lukeed/clsx) | Montagem de classes dinâmicas |
+| ESLint + oxlint | Análise de qualidade do código |
+| [Vercel](https://vercel.com/) | Hospedagem e deploy contínuo |
+
+## 🚀 Como rodar localmente
+
+Pré-requisito: [Node.js](https://nodejs.org/) 20 ou superior.
 
 ```bash
+# 1. Clonar o repositório
+git clone https://github.com/luizllllll/projeto-final-react.git
+cd projeto-final-react
+
+# 2. Instalar as dependências
 npm install
+
+# 3. Rodar em modo de desenvolvimento
 npm run dev
 ```
 
-Para gerar a versão de produção: `npm run build`. O `vercel.json` já deixa o projeto pronto para deploy na Vercel como SPA.
+Depois é só abrir o endereço que aparecer no terminal (normalmente http://localhost:5173).
 
-## Escopo e planejamento
+### Scripts disponíveis
 
-**Objetivo:** construir uma Pokédex completa aplicando os conteúdos da disciplina: componentização, Tailwind, estado, efeitos, rotas, consumo de API e Context API.
-
-| Etapa | Status |
+| Comando | O que faz |
 |---|---|
-| Estrutura de pastas (`components`, `pages`, `services`, `contexts`, `hooks`) | ✅ Entregável 7 |
-| React Router com Layout (Header, Footer e Outlet) e 3+ páginas no menu | ✅ Entregável 7 |
-| Serviço de API (`services/api.js`) conectado à PokeAPI | ✅ Entregável 7 |
-| Componentes base com Tailwind (Button, Card, Input, Badge, Alert...) | ✅ Entregável 7 |
-| Tema claro/escuro com Context API e `localStorage` | ✅ Entregável 7 |
-| Favoritos (Context + `localStorage`) | ⬜ Próxima entrega |
-| Filtro por tipo e busca com sugestões | ⬜ Próxima entrega |
-| Deploy na Vercel | ⬜ Entrega final |
+| `npm run dev` | Inicia o servidor de desenvolvimento |
+| `npm run build` | Gera a versão de produção na pasta `dist/` |
+| `npm run preview` | Abre localmente a versão de produção |
+| `npm run lint` | Verifica o código com oxlint e ESLint |
 
-## Páginas e rotas
+## 🗺️ Rotas
 
-| Rota | Página | Descrição |
-|---|---|---|
-| `/` | `Home` | Apresentação e o "Pokémon do dia", carregado da API |
-| `/pokedex` | `Pokedex` | Lista paginada (`?pagina=2`) e campo de busca |
-| `/pokemon/:id` | `Detalhes` | Detalhes do Pokémon. O `:id` aceita número ou nome |
-| `/sobre` | `Sobre` | Objetivo, tecnologias e planejamento do projeto |
-| `*` | `NaoEncontrado` | Página 404 |
+| Rota | Página |
+|---|---|
+| `/` | Home |
+| `/pokedex` | Lista paginada e busca |
+| `/pokemon/:id` | Detalhes (aceita número ou nome: `/pokemon/25` ou `/pokemon/pikachu`) |
+| `/favoritos` | Pokémon favoritados |
+| `/sobre` | Objetivo, tecnologias e planejamento |
+| `*` | Página 404 |
 
-Home, Pokédex e Sobre ficam no menu. O link da página atual fica destacado com `NavLink`.
-
-## Estrutura de pastas
+## 📁 Estrutura de pastas
 
 ```
 src/
-├── components/            → peças de interface reutilizáveis (não sabem de rotas nem de API)
-│   ├── Layout/            → Header + <Outlet /> + Footer
-│   ├── Header/            → menu fixo e responsivo, com NavLink e botão de tema
-│   ├── Footer/
-│   ├── ThemeToggle/       → botão ☀️/🌙 que usa o ThemeContext
-│   ├── Button/  Card/  Input/  Badge/  Alert/   → componentes base estilizados com Tailwind
-│   ├── PokemonCard/       → card completo de um Pokémon
-│   ├── Spinner/           → indicador de carregamento
-│   └── EstadoVazio/       → tela amigável de "não encontrado"
-├── pages/                 → uma tela por rota: monta a página juntando componentes e dados
-│   ├── Home.jsx
-│   ├── Pokedex.jsx
-│   ├── Detalhes.jsx
-│   ├── Sobre.jsx
-│   └── NaoEncontrado.jsx
+├── components/     → peças visuais reutilizáveis (Button, Card, Input, Header, PokemonCard...)
+├── pages/          → uma tela por rota (Home, Pokedex, Detalhes, Favoritos, Sobre, NaoEncontrado)
 ├── services/
-│   └── api.js             → toda a comunicação com a PokeAPI (fetch, response.ok, formatação dos dados)
-├── contexts/
-│   ├── ThemeContext.js    → cria o contexto do tema
-│   └── ThemeProvider.jsx  → guarda o tema, aplica a classe "dark" e salva no localStorage
-├── hooks/
-│   ├── useApi.js          → hook que chama o serviço e devolve dados, carregando, erro e naoEncontrado
-│   └── useTheme.js        → atalho para ler o tema em qualquer componente
-├── App.jsx                → ThemeProvider + BrowserRouter + rotas
-├── main.jsx
-└── index.css              → diretivas do Tailwind
+│   └── api.js      → toda a comunicação com a PokeAPI (fetch + response.ok + formatação)
+├── contexts/       → ThemeContext/ThemeProvider e FavoritosContext/FavoritosProvider
+├── hooks/          → useApi (requisições com loading/erro), useTheme e useFavoritos
+├── App.jsx         → providers + BrowserRouter + rotas
+└── main.jsx
+docs/prints/        → prints de tela usados neste README
+public/_redirects   → SPA fallback para Netlify
+vercel.json         → SPA fallback para Vercel
 ```
 
-## Partes do exercício
+## ☁️ Deploy
 
-### Parte 1 - Estrutura de pastas e escopo
+O projeto está publicado na **Vercel**, com **deploy contínuo**: cada `git push` na branch `main` gera uma nova versão automaticamente.
 
-As pastas `components`, `pages`, `services`, `contexts` e `hooks` foram criadas, e cada uma tem uma responsabilidade (veja acima). O escopo e o planejamento estão na seção **Escopo e planejamento** e também na página `/sobre` do app.
+**SPA Fallback:** numa SPA existe só um `index.html`. Se alguém abrir direto um link como `/pokedex` ou `/pokemon/25`, o servidor procuraria um arquivo com esse nome e responderia **404**. Para evitar isso, o servidor é configurado para devolver sempre o `index.html`, e então o React Router mostra a página certa:
 
-### Parte 2 - Esqueleto do app
+- **Vercel** (`vercel.json`):
+  ```json
+  { "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }] }
+  ```
+- **Netlify** (`public/_redirects`), caso o projeto seja publicado lá:
+  ```
+  /*    /index.html   200
+  ```
 
-- **React Router:** o `App.jsx` usa `BrowserRouter`, `Routes` e `Route`. A rota pai usa o `Layout` (Header, Footer e `<Outlet />`), e as páginas são rotas filhas.
-- **Páginas no menu:** Home, Pokédex e Sobre, além da rota dinâmica `/pokemon/:id` e da 404.
-- **Serviço de API:** o `services/api.js` tem uma função base `requisitar()` com `fetch` e checagem de `response.ok`, além de `listarPokemons()` e `buscarPokemon()`, que devolvem os dados já organizados. O hook `useApi` chama essas funções dentro de um `useEffect`, com `AbortController` no cleanup, e trata os estados de carregando, erro e não encontrado.
-- **Componentes base:** `Button` (variantes e tamanhos), `Card`, `Input` (com erro), `Badge` e `Alert`, todos estilizados com Tailwind e com versão para o tema escuro.
+**Testes feitos em produção:**
+- ✅ Links diretos (`/`, `/pokedex`, `/pokemon/25`, `/pokemon/pikachu`, `/favoritos`, `/sobre` e uma rota inexistente) respondem **200** e abrem a página certa
+- ✅ Chamadas à API funcionando (lista, busca, detalhes e "não encontrado")
+- ✅ Navegação sem recarregar a página
+- ✅ Layout responsivo testado em largura de celular (375-390px) e desktop
+- ✅ Tema escuro e favoritos continuam salvos depois de recarregar a página
 
-### Parte 3 - Context API: tema claro/escuro
+## ✅ Qualidade do código
 
-- O `ThemeContext` é criado com `createContext`, e o `ThemeProvider` envolve o app inteiro no `App.jsx`.
-- O Provider guarda o `tema` num `useState` e expõe `{ tema, alternarTema }`.
-- Um `useEffect` aplica ou remove a classe `dark` no `<html>`, usando o `darkMode: 'class'` do Tailwind, e **salva a escolha no `localStorage`**.
-- Ao abrir o site, o tema salvo é lido do `localStorage`. Se não houver nenhum, o app usa o tema do sistema operacional.
-- O botão ☀️/🌙 do Header (`ThemeToggle`) usa o hook `useTheme()` e **não recebe nenhuma prop**: ele pega o tema direto do contexto.
-- Os componentes usam classes como `bg-white dark:bg-gray-800`, então o app inteiro muda de tema de uma vez.
+Antes do deploy, o build de produção e as análises foram rodados localmente:
 
-### Parte 4 - Reflexão abaixo.
+```bash
+npm run build   # ✓ build concluído sem erros
+npm run lint    # oxlint + ESLint: 0 erros e 0 avisos
+```
 
-## Reflexão
+---
 
-**Qual a importância de separar as páginas (`pages`) dos componentes reutilizáveis (`components`) e da lógica de API (`services`) em um projeto React que está crescendo?**
+## 📝 Entregas
 
-Em projetos pequenos, colocar tudo num arquivo só até funciona. Mas conforme o projeto cresce, isso vira um problema: arquivos enormes, código repetido e qualquer mudança quebrando outra parte. Separar por responsabilidade resolve isso:
+### Entregável 7 - Entrega parcial
 
-- **`components` (o "como mostrar"):** peças visuais genéricas, como `Button`, `Card` e `Input`, que não sabem de onde vêm os dados nem em qual página estão. Por isso são **reutilizáveis**: o mesmo `Card` aparece na Home, na página Sobre e na tela de "não encontrado". Se o visual do botão mudar, a alteração é feita num lugar só e vale para o app inteiro.
-- **`pages` (o "o que mostrar nesta tela"):** cada página corresponde a uma rota e **monta a tela** juntando componentes e dados. Ao olhar a pasta `pages`, dá para entender rapidamente quais telas o app tem, como um índice do projeto.
-- **`services` (o "de onde vêm os dados"):** toda a comunicação com a API fica isolada. As páginas não sabem a URL da PokeAPI nem como o `fetch` trata os erros. Elas só chamam `buscarPokemon(id)`. Isso traz várias vantagens:
-  - se a API mudar de endereço ou de formato, **só o `api.js` é alterado**;
-  - o tratamento de erros (`response.ok`, 404) é escrito **uma vez** e vale para todas as chamadas;
-  - dá para trocar a fonte de dados (outra API, dados de teste) sem mexer na interface;
-  - a lógica pode ser testada separada da tela.
-- **`hooks` e `contexts`:** lógica com estado reaproveitável (`useApi`, `useTheme`) e dados globais (o tema), sem repetir código nem passar props por vários níveis (*prop drilling*).
+- Estrutura de pastas (`components`, `pages`, `services`, `contexts`, `hooks`) e planejamento do escopo
+- React Router com Layout (Header, Footer e `<Outlet />`) e páginas no menu
+- `services/api.js` com a função de fetch pronta
+- Componentes base (Button, Card, Input, Badge, Alert) com Tailwind
+- **ThemeContext** com tema claro/escuro salvo no `localStorage`
 
-**Resumindo**, essa separação aplica o princípio da **responsabilidade única**: cada arquivo tem um motivo para mudar. O resultado é um código **mais fácil de ler, de manter e de testar**. Também facilita **o trabalho em equipe**, porque uma pessoa mexe no visual enquanto outra mexe na API, sem conflitos. E permite que o projeto **cresça sem virar bagunça**: novas funcionalidades, como os favoritos das próximas entregas, entram como novas peças, sem reescrever o que já funciona.
+### Entregável 8 - Deploy e documentação
+
+- **Parte 1:** `npm run build` e lint rodados localmente, sem erros nem avisos. O ESLint foi adicionado ao projeto, junto com o oxlint que já vinha no Vite.
+- **Parte 2:** deploy na Vercel com SPA Fallback (`vercel.json`, e `_redirects` para a Netlify), mais testes em produção de responsividade, API e navegação.
+- **Parte 3:** este README, com descrição, prints de desktop e mobile, tecnologias, instruções para rodar localmente e os links do deploy.
+- **Parte 4:** reflexão abaixo.
+- **Extra:** página de **Favoritos** com Context API + `localStorage`, que completa o escopo planejado na entrega 7.
+
+## 💭 Reflexões
+
+### Entregável 8: Qual o impacto de ter um projeto documentado e publicado no seu portfólio como desenvolvedor? Por que o README é a primeira coisa que um recrutador lê?
+
+**Um projeto publicado é uma prova, não uma promessa.** Escrever "sei React" no currículo é fácil. Mandar um link que abre um app funcionando, que qualquer pessoa testa em 10 segundos no celular, mostra na prática que você sabe construir, terminar e entregar um produto. O deploy também mostra competências que vão além do código: configurar build, resolver o roteamento no servidor (SPA fallback), lidar com ambiente de produção e manter deploy contínuo. Isso é o dia a dia de uma equipe de verdade.
+
+**A documentação mostra como você pensa e se comunica.** Desenvolvimento é trabalho em equipe, e um código que só o autor entende vale pouco. Um README claro mostra organização, cuidado com quem vai usar ou manter o projeto e capacidade de explicar decisões técnicas, como a estrutura de pastas, o uso de Context API ou o SPA fallback. Essas habilidades contam tanto quanto saber programar.
+
+**Por que o README é a primeira coisa que o recrutador lê:**
+- **É a página inicial do repositório.** O GitHub mostra o README logo abaixo dos arquivos. É o "cartão de visita" do projeto.
+- **O recrutador tem pouco tempo.** Ele costuma analisar muitos candidatos e não vai clonar e rodar cada projeto. Em poucos segundos, o README precisa responder: o que é, o que faz, com quais tecnologias e onde ver funcionando.
+- **Nem todo recrutador é técnico.** Prints, uma descrição clara e um link para testar permitem que qualquer pessoa entenda o valor do projeto sem ler código.
+- **Ele filtra quem vai para a próxima etapa.** Um repositório sem README, ou com o texto padrão do template, passa a impressão de projeto abandonado ou incompleto, mesmo que o código seja bom. Um README caprichado faz o recrutador querer olhar o código e abre espaço para conversar sobre o projeto na entrevista.
+
+**Resumindo:** o código mostra o que você sabe fazer, o deploy prova que funciona e o README garante que alguém vai descobrir isso. Os três juntos transformam um exercício de faculdade num item de portfólio que ajuda a conseguir uma vaga.
+
+### Entregável 7: Qual a importância de separar as páginas (`pages`) dos componentes reutilizáveis (`components`) e da lógica de API (`services`) em um projeto React que está crescendo?
+
+Separar por responsabilidade evita arquivos enormes, código repetido e mudanças que quebram outras partes:
+
+- **`components` (como mostrar):** peças visuais genéricas e **reutilizáveis**. O mesmo `Card` aparece na Home, na página Sobre e na tela de "não encontrado". Se o visual muda, a alteração acontece num lugar só.
+- **`pages` (o que mostrar nesta tela):** cada página corresponde a uma rota e monta a tela juntando componentes e dados. A pasta funciona como um índice das telas do app.
+- **`services` (de onde vêm os dados):** as páginas não sabem a URL da API nem como o `fetch` trata erros, só chamam `buscarPokemon(id)`. Se a API mudar, só o `api.js` é alterado, e o tratamento de erros (`response.ok`, 404) é escrito uma vez só.
+- **`hooks` e `contexts`:** lógica reaproveitável (`useApi`) e dados globais (tema e favoritos), sem *prop drilling*.
+
+Isso aplica o princípio da **responsabilidade única**, em que cada arquivo tem um motivo para mudar. O código fica mais fácil de ler, manter e testar, facilita o trabalho em equipe e deixa o projeto crescer de forma organizada. Os favoritos desta entrega, por exemplo, entraram como peças novas (Context, hook, componente e página) sem reescrever nada do que já funcionava.
+
+---
+
+## 🎓 Trilha da disciplina
+
+Todas as atividades seguem o tema Pokémon e vão evoluindo até este projeto:
+
+| # | Atividade | Repositório |
+|---|---|---|
+| 1 | Minha Pokédex: componentes e JSX | [atividade-react1](https://github.com/luizllllll/atividade-react1) |
+| 2 | Pokédex UI: biblioteca de componentes com Tailwind | [atividade-react2](https://github.com/luizllllll/atividade-react2) |
+| 3 | Poké Mart: carrinho com `useState` | [atividade-react3](https://github.com/luizllllll/atividade-react3) |
+| 4 | Missões do Treinador: lifting state up e `useEffect` | [atividade-react4](https://github.com/luizllllll/atividade-react4) |
+| 5 | Pokédex com React Router | [atividade-react5](https://github.com/luizllllll/atividade-react5) |
+| 6 | Pokédex consumindo a PokeAPI | [atividade-react6](https://github.com/luizllllll/atividade-react6) |
+| 7 e 8 | **PokéReact** (projeto final) | você está aqui 🙂 |
+
+---
+
+Dados e imagens fornecidos pela [PokeAPI](https://pokeapi.co/). Pokémon e seus nomes são marcas registradas da Nintendo, Game Freak e Creatures. Projeto feito apenas para fins educacionais.

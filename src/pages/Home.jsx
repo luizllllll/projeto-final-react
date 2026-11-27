@@ -39,7 +39,7 @@ function Home() {
 
         <div className="md:col-span-2">
           <p className="mb-2 text-sm font-semibold uppercase tracking-wider text-red-100">⭐ Pokémon do dia</p>
-          {carregando && <Spinner texto="Carregando destaque..." />}
+          {carregando && <Spinner texto="Carregando destaque..." claro />}
           {erro && <Alert variant="error">{erro}</Alert>}
           {destaque && (
             <Link to={`/pokemon/${destaque.id}`} className="block transition hover:-translate-y-1">
