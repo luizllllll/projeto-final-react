@@ -153,6 +153,8 @@ npm run lint    # oxlint + ESLint: 0 erros e 0 avisos
 
 ### Entregável 7 - Entrega parcial
 
+🏷️ Versão exata desta entrega: [`entregavel-7`](https://github.com/luizllllll/projeto-final-react/tree/entregavel-7)
+
 - Estrutura de pastas (`components`, `pages`, `services`, `contexts`, `hooks`) e planejamento do escopo
 - React Router com Layout (Header, Footer e `<Outlet />`) e páginas no menu
 - `services/api.js` com a função de fetch pronta
@@ -160,6 +162,8 @@ npm run lint    # oxlint + ESLint: 0 erros e 0 avisos
 - **ThemeContext** com tema claro/escuro salvo no `localStorage`
 
 ### Entregável 8 - Deploy e documentação
+
+🏷️ Versão exata desta entrega: [`entregavel-8`](https://github.com/luizllllll/projeto-final-react/tree/entregavel-8)
 
 - **Parte 1:** `npm run build` e lint rodados localmente, sem erros nem avisos. O ESLint foi adicionado ao projeto, junto com o oxlint que já vinha no Vite.
 - **Parte 2:** deploy na Vercel com SPA Fallback (`vercel.json`, e `_redirects` para a Netlify), mais testes em produção de responsividade, API e navegação.
