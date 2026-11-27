@@ -4,6 +4,7 @@ import Input from '../components/Input/Input';
 import Button from '../components/Button/Button';
 import Spinner from '../components/Spinner/Spinner';
 import Alert from '../components/Alert/Alert';
+import BotaoFavorito from '../components/BotaoFavorito/BotaoFavorito';
 import { useApi } from '../hooks/useApi';
 import { listarPokemons } from '../services/api';
 
@@ -72,7 +73,7 @@ function Pokedex() {
         <>
           <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
             {dados.itens.map((p) => (
-              <li key={p.id}>
+              <li key={p.id} className="relative">
                 <Link
                   to={`/pokemon/${p.id}`}
                   className="flex flex-col items-center rounded-2xl bg-white p-4 shadow-md transition hover:-translate-y-1 hover:shadow-lg dark:bg-gray-800"
@@ -81,6 +82,8 @@ function Pokedex() {
                   <span className="text-xs font-semibold text-gray-400">#{String(p.id).padStart(3, '0')}</span>
                   <span className="font-semibold capitalize">{p.nome}</span>
                 </Link>
+                {/* Fica fora do Link para o clique no coração não abrir os detalhes */}
+                <BotaoFavorito pokemon={p} className="absolute right-2 top-2" />
               </li>
             ))}
           </ul>

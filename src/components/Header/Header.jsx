@@ -6,6 +6,7 @@ import ThemeToggle from '../ThemeToggle/ThemeToggle';
 const links = [
   { para: '/', texto: 'Home', fim: true },
   { para: '/pokedex', texto: 'Pokédex', fim: false },
+  { para: '/favoritos', texto: 'Favoritos', fim: true },
   { para: '/sobre', texto: 'Sobre', fim: true },
 ];
 

@@ -7,9 +7,10 @@ const etapas = [
   { texto: 'Serviço de API (services/api.js) conectado à PokeAPI', feito: true },
   { texto: 'Componentes base com Tailwind (Button, Card, Input...)', feito: true },
   { texto: 'Tema claro/escuro com Context API e localStorage', feito: true },
-  { texto: 'Favoritos salvos (Context + localStorage)', feito: false },
-  { texto: 'Filtro por tipo na Pokédex', feito: false },
-  { texto: 'Deploy na Vercel', feito: false },
+  { texto: 'Favoritos salvos (Context + localStorage)', feito: true },
+  { texto: 'Deploy na Vercel com SPA fallback', feito: true },
+  { texto: 'README documentado com prints e links', feito: true },
+  { texto: 'Melhoria futura: filtro por tipo na Pokédex', feito: false },
 ];
 
 const tecnologias = ['React 19', 'Vite', 'React Router', 'Tailwind CSS', 'Context API', 'PokeAPI'];
